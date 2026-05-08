@@ -1,0 +1,791 @@
+{
+  "CreateQuizArgs": {
+    "defaultLanguage": {
+      "isNotEmpty": "Default language is required and must not be empty",
+      "isString": "Default language must be a string"
+    },
+    "label": {
+      "isNotEmpty": "Title is required and must not be empty",
+      "isString": "Title must be a string"
+    },
+    "metaTags": {
+      "isNotEmpty": "Meta tags are required and must not be empty",
+      "isArray": "Meta tags must be an array",
+      "isString": "Each meta tag must be a string"
+    },
+    "position": {
+      "x": {
+        "isNotEmpty": "The X position is required and must not be empty",
+        "isNumber": "The X position must be a valid number"
+      },
+      "y": {
+        "isNotEmpty": "The Y position is required and must not be empty",
+        "isNumber": "The Y position must be a valid number"
+      }
+    },
+    "slug": {
+      "isNotEmpty": "Slug is required and must not be empty",
+      "isString": "Slug must be a string",
+      "matches": "Slug must contain only lowercase letters, numbers, and hyphens"
+    }
+  },
+  "ConfirmEmailArgs": {
+    "confirmationCode": {
+      "isNotEmpty": "Confirmation code is required and must not be empty",
+      "isString": "Confirmation code must be a string"
+    }
+  },
+  "CreateUserArgs": {
+    "email": {
+      "isEmail": "Email must be a valid email address",
+      "isNotEmpty": "Email is required and must not be empty",
+      "isString": "Email must be a string"
+    },
+    "fullName": {
+      "isNotEmpty": "Full name is required and must not be empty",
+      "isString": "Full name must be a string",
+      "maxLength": "Full name must be shorter than or equal to 32 characters",
+      "minLength": "Full name must be at least 2 characters long"
+    },
+    "password": {
+      "isNotEmpty": "Password is required and must not be empty",
+      "isString": "Password must be a string",
+      "isStrongPassword": "Password must be at least 8 characters long and include at least one uppercase letter, one lowercase letter, one number, and one special character"
+    },
+    "targetRole": {
+      "isIn": "Role must be one of the following: admin, content_creator, instructor, student, sales, or event_manager",
+      "isNotEmpty": "User role is required and must not be empty",
+      "isString": "User role must be a string"
+    }
+  },
+  "RescheduleAffectedCohortFollowUpSessionArgs": {
+    "endDate": {
+      "isDateString": "End date must be a valid date string",
+      "isNotEmpty": "End date is required and must not be empty",
+      "isString": "End date must be a string",
+      "matches": "End date must be in ISO 8601 format (e.g., '2025-08-03T12:00:00Z')"
+    },
+    "startDate": {
+      "isDateString": "Start date must be a valid date string",
+      "isNotEmpty": "Start date is required and must not be empty",
+      "isString": "Start date must be a string",
+      "matches": "Start date must be in ISO 8601 format (e.g., '2025-08-03T12:00:00Z')"
+    }
+  },
+  "ScheduleAffectedCohortFollowUpSessionArgs": {
+    "endDate": {
+      "isDate": "End date must be a valid date",
+      "isNotEmpty": "End date is required and must not be empty",
+      "isString": "End date must be a string",
+      "matches": "End date must be in ISO 8601 format (e.g., '2025-08-03T12:00:00Z')"
+    },
+    "startDate": {
+      "isDate": "Start date must be a valid date",
+      "isNotEmpty": "Start date is required and must not be empty",
+      "isString": "Start date must be a string",
+      "matches": "Start date must be in ISO 8601 format (e.g., '2025-08-03T12:00:00Z')"
+    },
+    "title": {
+      "isNotEmpty": "Follow-up session title is required and must not be empty",
+      "isString": "Title must be a string"
+    },
+    "material": {
+      "deadline": {
+        "isDate": "Deadline must be a valid date",
+        "isNotEmpty": "Deadline is required and must not be empty",
+        "isString": "Deadline must be a string",
+        "matches": "Deadline must be in ISO 8601 format (e.g., '2025-08-03T12:00:00Z')"
+      },
+      "materialId": {
+        "isMongoId": "Material ID must be a valid Mongo ID",
+        "isNotEmpty": "Material ID is required and must not be empty",
+        "isString": "Material ID must be a string"
+      }
+    }
+  },
+  "SubmitMaterialFeedbackArgs": {
+    "feedback": {
+      "isNotEmpty": "Feedback URL is required and must not be empty",
+      "isUrl": "Feedback URL must be a valid URL",
+      "isString": "Feedback URL must be a string"
+    },
+    "score": {
+      "isInt": "Score must be an integer",
+      "isNotEmpty": "Score is required and must not be empty"
+    },
+    "survey": {
+      "isArray": "Survey must be an array",
+      "isNotEmpty": "Feedback survey is required and must not be empty",
+      "isSurveyOption": "Invalid survey option format"
+    }
+  },
+  "ToggleAffectedCohortFollowUpSessionStatusArgs": {
+    "status": {
+      "isIn": "Follow-up session status must be either done or canceled",
+      "isNotEmpty": "Follow-up session status is required and must not be empty",
+      "isString": "Status must be a string"
+    }
+  },
+  "LoginArgs": {
+    "email": {
+      "isEmail": "Email must be a valid email address",
+      "isNotEmpty": "Email is required and must not be empty",
+      "isString": "Email must be a string"
+    },
+    "password": {
+      "isNotEmpty": "Password is required and must not be empty",
+      "isString": "Password must be a valid string"
+    }
+  },
+  "LogoutArgs": {
+    "accessToken": {
+      "isNotEmpty": "Access token is required and must not be empty",
+      "isString": "Access token must be a string"
+    },
+    "refreshToken": {
+      "isString": "Refresh token must be a string"
+    },
+    "userId": {
+      "isMongoId": "User ID must be a valid Mongo ID",
+      "isNotEmpty": "User ID is required and must not be empty",
+      "isString": "User ID must be a string"
+    }
+  },
+  "CreateChallengeArgs": {
+    "category": {
+      "isIn": "Category must be one of the following: design, coding, digital_marketing, or machine_learning",
+      "isNotEmpty": "Category is required and must not be empty",
+      "isString": "Category must be a string"
+    },
+    "contentFileURL": {
+      "isNotEmpty": "Content file URL is required and must not be empty",
+      "isUrl": "Content file URL must be a valid URL",
+      "isString": "Content file URL must be a string"
+    },
+    "coverURL": {
+      "isNotEmpty": "Cover URL is required and must not be empty",
+      "isUrl": "Cover URL must be a valid URL",
+      "isString": "Cover URL must be a string"
+    },
+    "defaultLanguage": {
+      "isNotEmpty": "Default language is required and must not be empty",
+      "isString": "Default language must be a string"
+    },
+    "description": {
+      "isNotEmpty": "Description is required and must not be empty",
+      "isString": "Description must be a string"
+    },
+    "difficulty": {
+      "isInt": "Difficulty must be an integer",
+      "max": "Difficulty must not be greater than 3",
+      "min": "Difficulty must be at least 1"
+    },
+    "label": {
+      "isNotEmpty": "Label is required and must not be empty",
+      "isString": "Label must be a string"
+    },
+    "metaTags": {
+      "isNotEmpty": "Meta tags are required and must not be empty",
+      "isArray": "Meta tags must be an array",
+      "isString": "Each meta tag must be a string"
+    },
+    "requiredScore": {
+      "isInt": "Required score must be an integer"
+    },
+    "score": {
+      "isInt": "Score must be an integer"
+    },
+    "slug": {
+      "isNotEmpty": "Slug is required and must not be empty",
+      "isString": "Slug must be a string",
+      "matches": "Slug must contain only lowercase letters, numbers, and hyphens"
+    }
+  },
+  "RateChallengeArgs": {
+    "feedbackDocumentURL": {
+      "isNotEmpty": "Feedback document URL is required and must not be empty",
+      "isUrl": "Feedback document URL must be a valid URL",
+      "isString": "Feedback document URL must be a string"
+    },
+    "rate": {
+      "isNotEmpty": "Rate is required and must not be empty",
+      "isNumber": "Rate must be a number"
+    }
+  },
+  "AddMemberArgs": {
+    "roomId": {
+      "isMongoId": "Room ID must be a valid Mongo ID",
+      "isNotEmpty": "Room ID is required and must not be empty",
+      "isString": "Room ID must be a string"
+    },
+    "userId": {
+      "isMongoId": "User ID must be a valid Mongo ID",
+      "isNotEmpty": "User ID is required and must not be empty",
+      "isString": "User ID must be a string"
+    }
+  },
+  "SendMessageArgs": {
+    "message": {
+      "isMongoId": "Message must be a valid Mongo ID",
+      "isNotEmpty": "Message is required and must not be empty",
+      "isString": "Message must be a string"
+    },
+    "roomId": {
+      "isMongoId": "Room ID must be a valid Mongo ID",
+      "isNotEmpty": "Room ID is required and must not be empty",
+      "isString": "Room ID must be a string"
+    }
+  },
+  "CreateCheckpointArgs": {
+    "contentFileURL": {
+      "isNotEmpty": "Content file URL is required and must not be empty",
+      "isUrl": "Content file URL must be a valid URL",
+      "isString": "Content file URL must be a string"
+    },
+    "defaultLanguage": {
+      "isNotEmpty": "Default language is required and must not be empty",
+      "isString": "Default language must be a string"
+    },
+    "difficulty": {
+      "isInt": "Difficulty must be an integer",
+      "max": "Difficulty must not be greater than 3",
+      "min": "Difficulty must be at least 1"
+    },
+    "label": {
+      "isNotEmpty": "Label is required and must not be empty",
+      "isString": "Label must be a string"
+    },
+    "metaTags": {
+      "isNotEmpty": "Meta tags are required and must not be empty",
+      "isArray": "Meta tags must be an array",
+      "isString": "Each meta tag must be a string"
+    },
+    "position": {
+      "x": {
+        "isNotEmpty": "X position is required and must not be empty",
+        "isNumber": "X position must be a number"
+      },
+      "y": {
+        "isNotEmpty": "Y position is required and must not be empty",
+        "isNumber": "Y position must be a number"
+      }
+    },
+    "score": {
+      "isInt": "Score must be an integer"
+    },
+    "slug": {
+      "isNotEmpty": "Slug is required and must not be empty",
+      "isString": "Slug must be a string",
+      "matches": "Slug must contain only lowercase letters, numbers, and hyphens"
+    }
+  },
+  "HintValidator": {
+    "details": {
+      "isNotEmpty": "Hint details are required and must not be empty",
+      "isString": "Hint details must be a string"
+    },
+    "requiredScore": {
+      "isInt": "Required score must be an integer",
+      "isNotEmpty": "Required score is required and must not be empty"
+    }
+  },
+  "CreateSubQuizArgs": {
+    "correctAnswerFeedback": {
+      "isNotEmpty": "Correct answer feedback is required and must not be empty",
+      "isString": "Correct answer feedback must be a string"
+    },
+    "correctOptions": {
+      "isInt": "Each correct option must be an integer",
+      "isNotEmpty": "Ideal options are required and must not be empty",
+      "isArray": "Correct options must be an array"
+    },
+    "defaultLanguage": {
+      "isNotEmpty": "Default language is required and must not be empty",
+      "isString": "Default language must be a string"
+    },
+    "difficulty": {
+      "isInt": "Difficulty must be an integer",
+      "isNotEmpty": "Difficulty is required and must not be empty",
+      "max": "Difficulty must not be greater than 3",
+      "min": "Difficulty must be at least 1"
+    },
+    "estimatedTime": {
+      "isInt": "Estimated time must be an integer",
+      "isNotEmpty": "Estimated time is required and must not be empty"
+    },
+    "headline": {
+      "isNotEmpty": "Headline is required and must not be empty",
+      "isString": "Headline must be a string"
+    },
+    "hints": {
+      "isNotEmpty": "Hints are required and must not be empty",
+      "isArray": "Hints must be an array",
+      "details": {
+        "isNotEmpty": "Hint details are required and must not be empty",
+        "isString": "Hint details must be a string"
+      },
+      "requiredScore": {
+        "isInt": "Required score must be an integer",
+        "isNotEmpty": "Required score is required and must not be empty"
+      }
+    },
+    "metaTags": {
+      "isArray": "Meta tags must be an array",
+      "isNotEmpty": "Meta tags are required and must not be empty",
+      "isString": "Each meta tag must be a string"
+    },
+    "options": {
+      "isArray": "Options must be an array",
+      "isNotEmpty": "Options are required and must not be empty",
+      "isString": "Each option must be a string"
+    },
+    "score": {
+      "isInt": "Score must be an integer"
+    },
+    "wrongAnswerFeedback": {
+      "isNotEmpty": "Wrong answer feedback is required and must not be empty",
+      "isString": "Wrong answer feedback must be a string"
+    }
+  },
+  "UpdateSubQuizArgs": {
+    "correctAnswerFeedback": {
+      "isArray": "Correct answer feedback must be an array",
+      "isString": "Each correct answer feedback must be a string"
+    },
+    "correctOptions": {
+      "isArray": "Correct options must be an array",
+      "isInt": "Each correct option must be an integer"
+    },
+    "defaultLanguage": {
+      "isString": "Default language must be a string"
+    },
+    "difficulty": {
+      "isInt": "Difficulty must be an integer",
+      "max": "Difficulty must not be greater than 3",
+      "min": "Difficulty must be at least 1"
+    },
+    "estimatedTime": {
+      "isInt": "Estimated time must be an integer"
+    },
+    "headline": {
+      "isArray": "Headline must be an array",
+      "isString": "Each headline must be a string"
+    },
+    "hints": {
+      "isArray": "Hints must be an array",
+      "details": {
+        "isArray": "Details must be an array",
+        "isString": "Each detail must be a string"
+      },
+      "requiredScore": {
+        "isInt": "Required score must be an integer",
+        "isNotEmpty": "Required score is required and must not be empty"
+      }
+    },
+    "metaTags": {
+      "isArray": "Meta tags must be an array",
+      "isString": "Each meta tag must be a string"
+    },
+    "options": {
+      "isArray": "Options must be an array",
+      "isString": "Each option must be a string"
+    },
+    "score": {
+      "isInt": "Score must be an integer"
+    },
+    "wrongAnswerFeedback": {
+      "isArray": "Wrong answer feedback must be an array",
+      "isString": "Each wrong answer feedback must be a string"
+    }
+  },
+  "CreateCohortArgs": {
+    "name": {
+      "isNotEmpty": "Cohort name is required and must not be empty",
+      "isString": "Cohort name must be a string"
+    },
+    "pathId": {
+      "isNotEmpty": "Path ID is required and must not be empty",
+      "isMongoId": "Path ID must be a valid Mongo ID",
+      "isString": "Path ID must be a string"
+    },
+    "startDate": {
+      "isNotEmpty": "Cohort start date is required and must not be empty",
+      "isDateString": "Cohort start date must be a valid date string",
+      "isString": "Cohort start date must be a string",
+      "matches": "Cohort start date must be in ISO 8601 format (e.g., '2025-08-03T12:00:00Z')"
+    }
+  },
+  "UploadCheckpointArgs": {
+    "submission": {
+      "isNotEmpty": "Student submission is required and must not be empty",
+      "isUrl": "Student submission must be a valid URL",
+      "isString": "Student submission must be a string"
+    }
+  },
+  "CompleteChoiceQuestionArgs": {
+    "passedTime": {
+      "isInt": "Passed time must be an integer",
+      "isNotEmpty": "Passed time is required and must not be empty"
+    },
+    "skipped": {
+      "isBoolean": "Skipped must be a boolean value",
+      "isNotEmpty": "Skipped flag is required and must not be empty"
+    },
+    "studentAnswer": {
+      "isInt": "Each answer must be an integer",
+      "isNotEmpty": "Student answer is required and must not be empty"
+    }
+  },
+  "CreateEdgeArgs": {
+    "source": {
+      "isNotEmpty": "Source graph is required and must not be empty",
+      "isMongoId": "Source must be a valid Mongo ID",
+      "isString": "Source must be a string"
+    },
+    "target": {
+      "isNotEmpty": "Target graph is required and must not be empty",
+      "isMongoId": "Target must be a valid Mongo ID",
+      "isString": "Target must be a string"
+    }
+  },
+  "DeleteEdgeArgs": {
+    "source": {
+      "isNotEmpty": "Source graph is required and must not be empty",
+      "isMongoId": "Source must be a valid Mongo ID",
+      "isString": "Source must be a string"
+    },
+    "target": {
+      "isNotEmpty": "Target graph is required and must not be empty",
+      "isMongoId": "Target must be a valid Mongo ID",
+      "isString": "Target must be a string"
+    }
+  },
+  "UploadChallengeArgs": {
+    "studentProjectURL": {
+      "isNotEmpty": "Student project URL is required and must not be empty",
+      "isUrl": "Student project URL must be a valid URL",
+      "isString": "Student project URL must be a string"
+    }
+  },
+  "RescheduleFollowUpSessionArgs": {
+    "endDate": {
+      "isNotEmpty": "End date is required and must not be empty",
+      "isDate": "End date must be a valid date"
+    },
+    "startDate": {
+      "isNotEmpty": "Start date is required and must not be empty",
+      "isDate": "Start date must be a valid date"
+    }
+  },
+  "ScheduleFollowUpSessionArgs": {
+    "endDate": {
+      "isNotEmpty": "End date is required and must not be empty",
+      "isDateString": "End date must be a valid date string"
+    },
+    "material": {
+      "deadline": {
+        "isNotEmpty": "Deadline is required and must not be empty",
+        "isDateString": "Deadline must be a valid date string"
+      },
+      "materialId": {
+        "isNotEmpty": "Material ID is required and must not be empty",
+        "isMongoId": "Material ID must be a valid Mongo ID",
+        "isString": "Material ID must be a string"
+      }
+    },
+    "startDate": {
+      "isNotEmpty": "Start date is required and must not be empty",
+      "isDateString": "Start date must be a valid date string"
+    },
+    "title": {
+      "isNotEmpty": "Follow-up session title is required and must not be empty",
+      "isString": "Title must be a string"
+    }
+  },
+  "ToggleFollowUpSessionStatusArgs": {
+    "status": {
+      "isIn": "Follow-up session status must be either done or canceled",
+      "isNotEmpty": "Follow-up session status is required and must not be empty",
+      "isString": "Status must be a string"
+    }
+  },
+  "CreatePathArgs": {
+    "category": {
+      "isIn": "Category must be one of the following: design, coding, digital_marketing, or machine_learning",
+      "isNotEmpty": "Category is required and must not be empty",
+      "isString": "Category must be a string"
+    },
+    "coverURL": {
+      "isNotEmpty": "Cover URL is required and must not be empty",
+      "isUrl": "Cover URL must be a valid URL",
+      "isString": "Cover URL must be a string"
+    },
+    "defaultLanguage": {
+      "isNotEmpty": "Default language is required and must not be empty",
+      "isString": "Default language must be a string"
+    },
+    "description": {
+      "isNotEmpty": "Description is required and must not be empty",
+      "isString": "Description must be a string"
+    },
+    "label": {
+      "isNotEmpty": "Label is required and must not be empty",
+      "isString": "Label must be a string"
+    },
+    "metaTags": {
+      "isNotEmpty": "Meta tags are required and must not be empty",
+      "isString": "Each meta tag must be a string"
+    },
+    "slug": {
+      "isNotEmpty": "Slug is required and must not be empty",
+      "isString": "Slug must be a string"
+    }
+  },
+  "CreatePathItemArgs": {
+    "entityId": {
+      "isNotEmpty": "Entity ID is required and must not be empty",
+      "isMongoId": "Entity ID must be a valid Mongo ID",
+      "isString": "Entity ID must be a string"
+    }
+  },
+  "InsertPathItemParams": {
+    "nextItemId": {
+      "isNotEmpty": "Next item ID is required and must not be empty",
+      "isMongoId": "Next item ID must be a valid Mongo ID",
+      "isString": "Next item ID must be a string"
+    },
+    "pathItemId": {
+      "isNotEmpty": "Path item ID is required and must not be empty",
+      "isMongoId": "Path item ID must be a valid Mongo ID",
+      "isString": "Path item ID must be a string"
+    }
+  },
+  "UpdateProfileArgs": {
+    "fullName": {
+      "isNotEmpty": "Full name is required and must not be empty",
+      "isString": "Full name must be a string"
+    },
+    "avatarURL": {
+      "isUrl": "User avatar URL must be a valid URL",
+      "isString": "User avatar URL must be a string"
+    }
+  },
+  "UpdateEmailArgs": {
+    "newEmail": {
+      "isEmail": "New email must be a valid email address",
+      "isNotEmpty": "New email is required and must not be empty",
+      "isString": "New email must be a string"
+    },
+    "userPassword": {
+      "isNotEmpty": "User password is required and must not be empty",
+      "isString": "User password must be a string"
+    }
+  },
+  "UpdateLanguageArgs": {
+    "preferredLanguage": {
+      "isIn": "The language should be either English or French",
+      "isNotEmpty": "Language is required and must not be empty",
+      "isString": "Preferred language must be a string"
+    }
+  },
+  "UpdatePasswordArgs": {
+    "newPassword": {
+      "isNotEmpty": "New password is required and must not be empty",
+      "isStrongPassword": "Password must be at least 8 characters long and include at least one uppercase letter, one lowercase letter, one number, and one special character",
+      "isString": "New password must be a string"
+    },
+    "userPassword": {
+      "isNotEmpty": "User password is required and must not be empty",
+      "isString": "User password must be a string"
+    }
+  },
+
+  "RequestResetPasswordArgs": {
+    "userEmail": {
+      "isEmail": "User email must be a valid email address",
+      "isNotEmpty": "User email is required and must not be empty"
+    }
+  },
+  "ResetPasswordArgs": {
+    "code": {
+      "isInt": "Code must be an integer",
+      "isNotEmpty": "Code is required and must not be empty"
+    },
+    "email": {
+      "isEmail": "Email must be a valid email address",
+      "isNotEmpty": "Email is required and must not be empty",
+      "isString": "Email must be a string"
+    },
+    "newPassword": {
+      "isNotEmpty": "New password is required and must not be empty",
+      "isStrongPassword": "Password must be at least 8 characters long and include at least one uppercase letter, one lowercase letter, one number, and one special character",
+      "isString": "New password must be a string"
+    }
+  },
+  "CreatedRoomArgs": {
+    "isPublic": {
+      "isBoolean": "Is public must be a boolean value",
+      "isNotEmpty": "Public flag is required and must not be empty"
+    },
+    "label": {
+      "isNotEmpty": "Label is required and must not be empty",
+      "isString": "Label must be a string"
+    },
+    "roomAvatarURL": {
+      "isNotEmpty": "Room avatar URL is required and must not be empty",
+      "isUrl": "Room avatar URL must be a valid URL",
+      "isString": "Room avatar URL must be a string"
+    },
+    "slug": {
+      "isNotEmpty": "Slug is required and must not be empty",
+      "isString": "Slug must be a string"
+    },
+    "userId": {
+      "isNotEmpty": "User ID is required and must not be empty",
+      "isMongoId": "User ID must be a valid Mongo ID",
+      "isString": "User ID must be a string"
+    }
+  },
+  "UpdateRoomArgs": {
+    "isPublic": {
+      "isBoolean": "Is public must be a boolean value"
+    },
+    "label": {
+      "isString": "Label must be a string"
+    },
+    "roomAvatarURL": {
+      "isUrl": "Room avatar URL must be a valid URL",
+      "isString": "Room avatar URL must be a string"
+    },
+    "userId": {
+      "isNotEmpty": "User ID is required and must not be empty",
+      "isMongoId": "User ID must be a valid Mongo ID",
+      "isString": "User ID must be a string"
+    }
+  },
+  "CreateSkillArgs": {
+    "contentFileURL": {
+      "isNotEmpty": "Content file URL is required and must not be empty",
+      "isUrl": "Content file URL must be a valid URL",
+      "isString": "Content file URL must be a string"
+    },
+    "defaultLanguage": {
+      "isNotEmpty": "Default language is required and must not be empty",
+      "isString": "Default language must be a string"
+    },
+    "difficulty": {
+      "isInt": "Difficulty must be an integer",
+      "max": "Difficulty must not be greater than 3",
+      "min": "Difficulty must be at least 1"
+    },
+    "label": {
+      "isNotEmpty": "Label is required and must not be empty",
+      "isString": "Label must be a string"
+    },
+    "metaTags": {
+      "isNotEmpty": "Meta tags are required and must not be empty",
+      "isString": "Each meta tag must be a string"
+    },
+    "position": {
+      "isNotEmpty": "Position is required and must not be empty"
+    },
+    "score": {
+      "isInt": "Score must be an integer"
+    },
+    "slug": {
+      "isNotEmpty": "Slug is required and must not be empty",
+      "isString": "Slug must be a string"
+    }
+  },
+  "RegisterArgs": {
+    "email": {
+      "isEmail": "Email must be a valid email address",
+      "isNotEmpty": "Email is required and must not be empty",
+      "isString": "Email must be a string"
+    },
+    "fullName": {
+      "isNotEmpty": "Full name is required and must not be empty",
+      "isString": "Full name must be a string"
+    },
+    "password": {
+      "isNotEmpty": "Password is required and must not be empty",
+      "isStrongPassword": "Password must be at least 8 characters long and include at least one uppercase letter, one lowercase letter, one number, and one special character",
+      "isString": "Password must be a string"
+    }
+  },
+  "CreateSuperSkillArgs": {
+    "contentFileURL": {
+      "isNotEmpty": "Content file URL is required and must not be empty",
+      "isUrl": "Content file URL must be a valid URL",
+      "isString": "Content file URL must be a string"
+    },
+    "defaultLanguage": {
+      "isNotEmpty": "Default language is required and must not be empty",
+      "isString": "Default language must be a string"
+    },
+    "description": {
+      "isNotEmpty": "Description is required and must not be empty",
+      "isString": "Description must be a string"
+    },
+    "difficulty": {
+      "isInt": "Difficulty must be an integer",
+      "max": "Difficulty must not be greater than 3",
+      "min": "Difficulty must be at least 1"
+    },
+    "label": {
+      "isNotEmpty": "Label is required and must not be empty",
+      "isString": "Label must be a string"
+    },
+    "metaTags": {
+      "isNotEmpty": "Meta tags are required and must not be empty",
+      "isString": "Each meta tag must be a string"
+    },
+    "position": {
+      "isNotEmpty": "Position is required and must not be empty"
+    },
+    "score": {
+      "isInt": "Score must be an integer"
+    },
+    "slug": {
+      "isNotEmpty": "Slug is required and must not be empty",
+      "isString": "Slug must be a string"
+    }
+  },
+  "GenerateVoucherArgs": {
+    "paths": {
+      "isArray": "Paths must be an array",
+      "isMongoId": "Each path must be a valid Mongo ID",
+      "isNotEmpty": "Requested paths are required and must not be empty",
+      "isString": "Each path must be a string"
+    },
+    "studentId": {
+      "isNotEmpty": "Student ID is required and must not be empty",
+      "isMongoId": "Student ID must be a valid Mongo ID",
+      "isString": "Student ID must be a string"
+    }
+  },
+  "SubmitVoucherArgs": {
+    "code": {
+      "isNotEmpty": "Code is required and must not be empty",
+      "isString": "Code must be a string"
+    }
+  },
+  "HandleVoucherRequestArgs": {
+    "reason": {
+      "isString": "The reason field is required to be a string. Please ensure that a valid string is provided."
+    },
+    "status": {
+      "isIn": "The status field should be either 'accepted' or 'denied'.",
+      "isNotEmpty": "The voucher request status is mandatory. Please provide a valid status.",
+      "isString": "Status must be a string"
+    }
+  },
+  "RequestVoucherArgs": {
+    "paths": {
+      "isArray": "The paths field is required to be an array. Please ensure that a valid array is provided.",
+      "isMongoId": "Each path must be a valid Mongo ID.",
+      "isNotEmpty": "The requested paths field is mandatory. Please provide at least one valid path.",
+      "isString": "Each path must be a string"
+    }
+  }
+}

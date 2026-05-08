@@ -1,0 +1,68 @@
+name: "deploy opus platform api to AZURE VM"
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: "Setup ssh"
+        uses: webfactory/ssh-agent@v0.5.0
+        with:
+          ssh-private-key: ${{ secrets.AZURE_PRIVATE_KEY }}
+
+      - name: "Connect to AZURE VM and clone the project"
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.VM_HOST }}
+          username: ${{ secrets.VM_USER }}
+          key: ${{ secrets.AZURE_PRIVATE_KEY }}
+          script: |
+            if [ ! -d opus-platform ]; then
+              mkdir opus-platform
+            fi
+
+            cd opus-platform
+            if [ ! -d opus-platform-api ]; then
+              git clone git@github.com:OPUS-Lab-ED-TECH/opus-platform-api.git
+              sudo chmod -R 777 opus-platform-api
+            fi
+
+            cd opus-platform-api
+
+            git reset --hard
+            git pull origin main
+
+      - name: "Copy .env file to VM AZURE"
+        env:
+          ENV_VARS: ${{ secrets.ENV_VARS }}
+          SENTRY_TOKEN: ${{ secrets.SENTRY_TOKEN }}
+        run: |
+          echo "$ENV_VARS" > .env
+          scp -o StrictHostKeyChecking=no .env ${{ secrets.VM_USER }}@${{ secrets.VM_HOST }}:~/opus-platform/opus-platform-api/
+          
+          echo "$SENTRY_TOKEN" > .sentryclirc
+          scp -o StrictHostKeyChecking=no .sentryclirc ${{ secrets.VM_USER }}@${{ secrets.VM_HOST }}:~/opus-platform/opus-platform-api/
+
+      - name: "Start docker providers"
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.VM_HOST }}
+          username: ${{ secrets.VM_USER }}
+          key: ${{ secrets.AZURE_PRIVATE_KEY }}
+          script: |
+            cd opus-platform/opus-platform-api
+            sudo docker compose -f docker-compose.prod.yml down
+            sudo docker compose -f docker-compose.prod.yml up -d --build
+
+            export NVM_DIR=~/.nvm
+            source ~/.nvm/nvm.sh
+
+            if [ `npm list -g | grep -c yarn` -eq 0 ]; then
+              npm install -g yarn --no-shrinkwrap
+            fi

@@ -1,0 +1,790 @@
+{
+  "CreateQuizArgs": {
+    "defaultLanguage": {
+      "isNotEmpty": "La langue par défaut est requise et ne doit pas être vide",
+      "isString": "La langue par défaut doit être une chaîne"
+    },
+    "label": {
+      "isNotEmpty": "Le titre est requis et ne doit pas être vide",
+      "isString": "Le titre doit être une chaîne"
+    },
+    "metaTags": {
+      "isNotEmpty": "Les balises méta sont requises et ne doivent pas être vides",
+      "isArray": "Les balises méta doivent être un tableau",
+      "isString": "Chaque balise méta doit être une chaîne"
+    },
+    "position": {
+      "x": {
+        "isNotEmpty": "La position X est requise et ne doit pas être vide",
+        "isNumber": "La position X doit être un nombre valide"
+      },
+      "y": {
+        "isNotEmpty": "La position Y est requise et ne doit pas être vide",
+        "isNumber": "La position Y doit être un nombre valide"
+      }
+    },
+    "slug": {
+      "isNotEmpty": "Le slug est requis et ne doit pas être vide",
+      "isString": "Le slug doit être une chaîne",
+      "matches": "Le slug ne doit contenir que des lettres minuscules, des chiffres et des tirets"
+    }
+  },
+  "ConfirmEmailArgs": {
+    "confirmationCode": {
+      "isNotEmpty": "Le code de confirmation est requis et ne doit pas être vide",
+      "isString": "Le code de confirmation doit être une chaîne"
+    }
+  },
+  "CreateUserArgs": {
+    "email": {
+      "isEmail": "L'email doit être une adresse email valide",
+      "isNotEmpty": "L'email est requis et ne doit pas être vide",
+      "isString": "L'email doit être une chaîne"
+    },
+    "fullName": {
+      "isNotEmpty": "Le nom complet est requis et ne doit pas être vide",
+      "isString": "Le nom complet doit être une chaîne",
+      "maxLength": "Le nom complet doit comporter 32 caractères ou moins",
+      "minLength": "Le nom complet doit comporter au moins 2 caractères"
+    },
+    "password": {
+      "isNotEmpty": "Le mot de passe est requis et ne doit pas être vide",
+      "isString": "Le mot de passe doit être une chaîne",
+      "isStrongPassword": "Le mot de passe doit comporter au moins 8 caractères et inclure au moins une lettre majuscule, une lettre minuscule, un chiffre et un caractère spécial"
+    },
+    "targetRole": {
+      "isIn": "Le rôle doit être l'un des suivants : admin, content_creator, instructor, student, sales, ou event_manager",
+      "isNotEmpty": "Le rôle de l'utilisateur est requis et ne doit pas être vide",
+      "isString": "Le rôle de l'utilisateur doit être une chaîne"
+    }
+  },
+  "RescheduleAffectedCohortFollowUpSessionArgs": {
+    "endDate": {
+      "isDateString": "La date de fin doit être une chaîne de date valide",
+      "isNotEmpty": "La date de fin est requise et ne doit pas être vide",
+      "isString": "La date de fin doit être une chaîne",
+      "matches": "La date de fin doit être au format ISO 8601 (par exemple, '2025-08-03T12:00:00Z')"
+    },
+    "startDate": {
+      "isDateString": "La date de début doit être une chaîne de date valide",
+      "isNotEmpty": "La date de début est requise et ne doit pas être vide",
+      "isString": "La date de début doit être une chaîne",
+      "matches": "La date de début doit être au format ISO 8601 (par exemple, '2025-08-03T12:00:00Z')"
+    }
+  },
+  "ScheduleAffectedCohortFollowUpSessionArgs": {
+    "endDate": {
+      "isDate": "La date de fin doit être une date valide",
+      "isNotEmpty": "La date de fin est requise et ne doit pas être vide",
+      "isString": "La date de fin doit être une chaîne",
+      "matches": "La date de fin doit être au format ISO 8601 (par exemple, '2025-08-03T12:00:00Z')"
+    },
+    "startDate": {
+      "isDate": "La date de début doit être une date valide",
+      "isNotEmpty": "La date de début est requise et ne doit pas être vide",
+      "isString": "La date de début doit être une chaîne",
+      "matches": "La date de début doit être au format ISO 8601 (par exemple, '2025-08-03T12:00:00Z')"
+    },
+    "title": {
+      "isNotEmpty": "Le titre de la session de suivi est requis et ne doit pas être vide",
+      "isString": "Le titre doit être une chaîne"
+    },
+    "material": {
+      "deadline": {
+        "isDate": "La date limite doit être une date valide",
+        "isNotEmpty": "La date limite est requise et ne doit pas être vide",
+        "isString": "La date limite doit être une chaîne",
+        "matches": "La date limite doit être au format ISO 8601 (par exemple, '2025-08-03T12:00:00Z')"
+      },
+      "materialId": {
+        "isMongoId": "L'ID du matériel doit être un ID Mongo valide",
+        "isNotEmpty": "L'ID du matériel est requis et ne doit pas être vide",
+        "isString": "L'ID du matériel doit être une chaîne"
+      }
+    }
+  },
+  "SubmitMaterialFeedbackArgs": {
+    "feedback": {
+      "isNotEmpty": "L'URL de retour est requise et ne doit pas être vide",
+      "isUrl": "L'URL de retour doit être une URL valide",
+      "isString": "L'URL de retour doit être une chaîne"
+    },
+    "score": {
+      "isInt": "Le score doit être un entier",
+      "isNotEmpty": "Le score est requis et ne doit pas être vide"
+    },
+    "survey": {
+      "isArray": "L'enquête doit être un tableau",
+      "isNotEmpty": "L'enquête de retour est requise et ne doit pas être vide",
+      "isSurveyOption": "Format d'option d'enquête invalide"
+    }
+  },
+  "ToggleAffectedCohortFollowUpSessionStatusArgs": {
+    "status": {
+      "isIn": "Le statut de la session de suivi doit être soit terminé, soit annulé",
+      "isNotEmpty": "Le statut de la session de suivi est requis et ne doit pas être vide",
+      "isString": "Le statut doit être une chaîne"
+    }
+  },
+  "LoginArgs": {
+    "email": {
+      "isEmail": "L'email doit être une adresse email valide",
+      "isNotEmpty": "L'email est requis et ne doit pas être vide",
+      "isString": "L'email doit être une chaîne"
+    },
+    "password": {
+      "isNotEmpty": "Le mot de passe est requis et ne doit pas être vide",
+      "isString": "Le mot de passe doit être une chaîne valide"
+    }
+  },
+  "LogoutArgs": {
+    "accessToken": {
+      "isNotEmpty": "Le jeton d'accès est requis et ne doit pas être vide",
+      "isString": "Le jeton d'accès doit être une chaîne"
+    },
+    "refreshToken": {
+      "isString": "Le jeton de rafraîchissement doit être une chaîne"
+    },
+    "userId": {
+      "isMongoId": "L'ID utilisateur doit être un ID Mongo valide",
+      "isNotEmpty": "L'ID utilisateur est requis et ne doit pas être vide",
+      "isString": "L'ID utilisateur doit être une chaîne"
+    }
+  },
+  "CreateChallengeArgs": {
+    "category": {
+      "isIn": "La catégorie doit être l'une des suivantes : design, coding, digital_marketing, ou machine_learning",
+      "isNotEmpty": "La catégorie est requise et ne doit pas être vide",
+      "isString": "La catégorie doit être une chaîne"
+    },
+    "contentFileURL": {
+      "isNotEmpty": "L'URL du fichier de contenu est requise et ne doit pas être vide",
+      "isUrl": "L'URL du fichier de contenu doit être une URL valide",
+      "isString": "L'URL du fichier de contenu doit être une chaîne"
+    },
+    "coverURL": {
+      "isNotEmpty": "L'URL de couverture est requise et ne doit pas être vide",
+      "isUrl": "L'URL de couverture doit être une URL valide",
+      "isString": "L'URL de couverture doit être une chaîne"
+    },
+    "defaultLanguage": {
+      "isNotEmpty": "La langue par défaut est requise et ne doit pas être vide",
+      "isString": "La langue par défaut doit être une chaîne"
+    },
+    "description": {
+      "isNotEmpty": "La description est requise et ne doit pas être vide",
+      "isString": "La description doit être une chaîne"
+    },
+    "difficulty": {
+      "isInt": "La difficulté doit être un entier",
+      "max": "La difficulté ne doit pas être supérieure à 3",
+      "min": "La difficulté doit être au moins de 1"
+    },
+    "label": {
+      "isNotEmpty": "L'étiquette est requise et ne doit pas être vide",
+      "isString": "L'étiquette doit être une chaîne"
+    },
+    "metaTags": {
+      "isNotEmpty": "Les balises méta sont requises et ne doivent pas être vides",
+      "isArray": "Les balises méta doivent être un tableau",
+      "isString": "Chaque balise méta doit être une chaîne"
+    },
+    "requiredScore": {
+      "isInt": "Le score requis doit être un entier"
+    },
+    "score": {
+      "isInt": "Le score doit être un entier"
+    },
+    "slug": {
+      "isNotEmpty": "Le slug est requis et ne doit pas être vide",
+      "isString": "Le slug doit être une chaîne",
+      "matches": "Le slug ne doit contenir que des lettres minuscules, des chiffres et des tirets"
+    }
+  },
+  "RateChallengeArgs": {
+    "feedbackDocumentURL": {
+      "isNotEmpty": "L'URL du document de retour est requise et ne doit pas être vide",
+      "isUrl": "L'URL du document de retour doit être une URL valide",
+      "isString": "L'URL du document de retour doit être une chaîne"
+    },
+    "rate": {
+      "isNotEmpty": "L'évaluation est requise et ne doit pas être vide",
+      "isNumber": "L'évaluation doit être un nombre"
+    }
+  },
+  "AddMemberArgs": {
+    "roomId": {
+      "isMongoId": "L'ID de la salle doit être un ID Mongo valide",
+      "isNotEmpty": "L'ID de la salle est requis et ne doit pas être vide",
+      "isString": "L'ID de la salle doit être une chaîne"
+    },
+    "userId": {
+      "isMongoId": "L'ID utilisateur doit être un ID Mongo valide",
+      "isNotEmpty": "L'ID utilisateur est requis et ne doit pas être vide",
+      "isString": "L'ID utilisateur doit être une chaîne"
+    }
+  },
+  "SendMessageArgs": {
+    "message": {
+      "isMongoId": "Le message doit être un ID Mongo valide",
+      "isNotEmpty": "Le message est requis et ne doit pas être vide",
+      "isString": "Le message doit être une chaîne"
+    },
+    "roomId": {
+      "isMongoId": "L'ID de la salle doit être un ID Mongo valide",
+      "isNotEmpty": "L'ID de la salle est requis et ne doit pas être vide",
+      "isString": "L'ID de la salle doit être une chaîne"
+    }
+  },
+  "CreateCheckpointArgs": {
+    "contentFileURL": {
+      "isNotEmpty": "L'URL du fichier de contenu est requise et ne doit pas être vide",
+      "isUrl": "L'URL du fichier de contenu doit être une URL valide",
+      "isString": "L'URL du fichier de contenu doit être une chaîne"
+    },
+    "defaultLanguage": {
+      "isNotEmpty": "La langue par défaut est requise et ne doit pas être vide",
+      "isString": "La langue par défaut doit être une chaîne"
+    },
+    "difficulty": {
+      "isInt": "La difficulté doit être un entier",
+      "max": "La difficulté ne doit pas être supérieure à 3",
+      "min": "La difficulté doit être au moins de 1"
+    },
+    "label": {
+      "isNotEmpty": "L'étiquette est requise et ne doit pas être vide",
+      "isString": "L'étiquette doit être une chaîne"
+    },
+    "metaTags": {
+      "isNotEmpty": "Les balises méta sont requises et ne doivent pas être vides",
+      "isArray": "Les balises méta doivent être un tableau",
+      "isString": "Chaque balise méta doit être une chaîne"
+    },
+    "position": {
+      "x": {
+        "isNotEmpty": "La position X est requise et ne doit pas être vide",
+        "isNumber": "La position X doit être un nombre"
+      },
+      "y": {
+        "isNotEmpty": "La position Y est requise et ne doit pas être vide",
+        "isNumber": "La position Y doit être un nombre"
+      }
+    },
+    "score": {
+      "isInt": "Le score doit être un entier"
+    },
+    "slug": {
+      "isNotEmpty": "Le slug est requis et ne doit pas être vide",
+      "isString": "Le slug doit être une chaîne",
+      "matches": "Le slug ne doit contenir que des lettres minuscules, des chiffres et des tirets"
+    }
+  },
+  "HintValidator": {
+    "details": {
+      "isNotEmpty": "Les détails de l'indice sont requis et ne doivent pas être vides",
+      "isString": "Les détails de l'indice doivent être une chaîne"
+    },
+    "requiredScore": {
+      "isInt": "Le score requis doit être un entier",
+      "isNotEmpty": "Le score requis est requis et ne doit pas être vide"
+    }
+  },
+  "CreateSubQuizArgs": {
+    "correctAnswerFeedback": {
+      "isNotEmpty": "Le retour sur la réponse correcte est requis et ne doit pas être vide",
+      "isString": "Le retour sur la réponse correcte doit être une chaîne"
+    },
+    "correctOptions": {
+      "isInt": "Chaque option correcte doit être un entier",
+      "isNotEmpty": "Les options idéales sont requises et ne doivent pas être vides",
+      "isArray": "Les options correctes doivent être un tableau"
+    },
+    "defaultLanguage": {
+      "isNotEmpty": "La langue par défaut est requise et ne doit pas être vide",
+      "isString": "La langue par défaut doit être une chaîne"
+    },
+    "difficulty": {
+      "isInt": "La difficulté doit être un entier",
+      "isNotEmpty": "La difficulté est requise et ne doit pas être vide",
+      "max": "La difficulté ne doit pas être supérieure à 3",
+      "min": "La difficulté doit être au moins de 1"
+    },
+    "estimatedTime": {
+      "isInt": "Le temps estimé doit être un entier",
+      "isNotEmpty": "Le temps estimé est requis et ne doit pas être vide"
+    },
+    "headline": {
+      "isNotEmpty": "Le titre est requis et ne doit pas être vide",
+      "isString": "Le titre doit être une chaîne"
+    },
+    "hints": {
+      "isNotEmpty": "Les indices sont requis et ne doivent pas être vides",
+      "isArray": "Les indices doivent être un tableau",
+      "details": {
+        "isNotEmpty": "Les détails de l'indice sont requis et ne doivent pas être vides",
+        "isString": "Les détails de l'indice doivent être une chaîne"
+      },
+      "requiredScore": {
+        "isInt": "Le score requis doit être un entier",
+        "isNotEmpty": "Le score requis est requis et ne doit pas être vide"
+      }
+    },
+    "metaTags": {
+      "isArray": "Les balises méta doivent être un tableau",
+      "isNotEmpty": "Les balises méta sont requises et ne doivent pas être vides",
+      "isString": "Chaque balise méta doit être une chaîne"
+    },
+    "options": {
+      "isArray": "Les options doivent être un tableau",
+      "isNotEmpty": "Les options sont requises et ne doivent pas être vides",
+      "isString": "Chaque option doit être une chaîne"
+    },
+    "score": {
+      "isInt": "Le score doit être un entier"
+    },
+    "wrongAnswerFeedback": {
+      "isNotEmpty": "Le retour sur la réponse incorrecte est requis et ne doit pas être vide",
+      "isString": "Le retour sur la réponse incorrecte doit être une chaîne"
+    }
+  },
+  "UpdateSubQuizArgs": {
+    "correctAnswerFeedback": {
+      "isArray": "Le retour sur la réponse correcte doit être un tableau",
+      "isString": "Chaque retour sur la réponse correcte doit être une chaîne"
+    },
+    "correctOptions": {
+      "isArray": "Les options correctes doivent être un tableau",
+      "isInt": "Chaque option correcte doit être un entier"
+    },
+    "defaultLanguage": {
+      "isString": "La langue par défaut doit être une chaîne"
+    },
+    "difficulty": {
+      "isInt": "La difficulté doit être un entier",
+      "max": "La difficulté ne doit pas être supérieure à 3",
+      "min": "La difficulté doit être au moins de 1"
+    },
+    "estimatedTime": {
+      "isInt": "Le temps estimé doit être un entier"
+    },
+    "headline": {
+      "isArray": "Le titre doit être un tableau",
+      "isString": "Chaque titre doit être une chaîne"
+    },
+    "hints": {
+      "isArray": "Les indices doivent être un tableau",
+      "details": {
+        "isArray": "Les détails doivent être un tableau",
+        "isString": "Chaque détail doit être une chaîne"
+      },
+      "requiredScore": {
+        "isInt": "Le score requis doit être un entier",
+        "isNotEmpty": "Le score requis est requis et ne doit pas être vide"
+      }
+    },
+    "metaTags": {
+      "isArray": "Les balises méta doivent être un tableau",
+      "isString": "Chaque balise méta doit être une chaîne"
+    },
+    "options": {
+      "isArray": "Les options doivent être un tableau",
+      "isString": "Chaque option doit être une chaîne"
+    },
+    "score": {
+      "isInt": "Le score doit être un entier"
+    },
+    "wrongAnswerFeedback": {
+      "isArray": "Le retour sur la réponse incorrecte doit être un tableau",
+      "isString": "Chaque retour sur la réponse incorrecte doit être une chaîne"
+    }
+  },
+  "CreateCohortArgs": {
+    "name": {
+      "isNotEmpty": "Le nom de la cohorte est requis et ne doit pas être vide",
+      "isString": "Le nom de la cohorte doit être une chaîne"
+    },
+    "pathId": {
+      "isNotEmpty": "L'ID du parcours est requis et ne doit pas être vide",
+      "isMongoId": "L'ID du parcours doit être un ID Mongo valide",
+      "isString": "L'ID du parcours doit être une chaîne"
+    },
+    "startDate": {
+      "isNotEmpty": "La date de début de la cohorte est requise et ne doit pas être vide",
+      "isDateString": "La date de début de la cohorte doit être une chaîne de date valide",
+      "isString": "La date de début de la cohorte doit être une chaîne",
+      "matches": "La date de début de la cohorte doit être au format ISO 8601 (par exemple, '2025-08-03T12:00:00Z')"
+    }
+  },
+  "UploadCheckpointArgs": {
+    "submission": {
+      "isNotEmpty": "La soumission de l'étudiant est requise et ne doit pas être vide",
+      "isUrl": "La soumission de l'étudiant doit être une URL valide",
+      "isString": "La soumission de l'étudiant doit être une chaîne"
+    }
+  },
+  "CompleteChoiceQuestionArgs": {
+    "passedTime": {
+      "isInt": "Le temps écoulé doit être un entier",
+      "isNotEmpty": "Le temps écoulé est requis et ne doit pas être vide"
+    },
+    "skipped": {
+      "isBoolean": "L'indicateur de saut doit être une valeur booléenne",
+      "isNotEmpty": "L'indicateur de saut est requis et ne doit pas être vide"
+    },
+    "studentAnswer": {
+      "isInt": "Chaque réponse doit être un entier",
+      "isNotEmpty": "La réponse de l'étudiant est requise et ne doit pas être vide"
+    }
+  },
+  "CreateEdgeArgs": {
+    "source": {
+      "isNotEmpty": "Le graphe source est requis et ne doit pas être vide",
+      "isMongoId": "La source doit être un ID Mongo valide",
+      "isString": "La source doit être une chaîne"
+    },
+    "target": {
+      "isNotEmpty": "Le graphe cible est requis et ne doit pas être vide",
+      "isMongoId": "La cible doit être un ID Mongo valide",
+      "isString": "La cible doit être une chaîne"
+    }
+  },
+  "DeleteEdgeArgs": {
+    "source": {
+      "isNotEmpty": "Le graphe source est requis et ne doit pas être vide",
+      "isMongoId": "La source doit être un ID Mongo valide",
+      "isString": "La source doit être une chaîne"
+    },
+    "target": {
+      "isNotEmpty": "Le graphe cible est requis et ne doit pas être vide",
+      "isMongoId": "La cible doit être un ID Mongo valide",
+      "isString": "La cible doit être une chaîne"
+    }
+  },
+  "UploadChallengeArgs": {
+    "studentProjectURL": {
+      "isNotEmpty": "L'URL du projet étudiant est requise et ne doit pas être vide",
+      "isUrl": "L'URL du projet étudiant doit être une URL valide",
+      "isString": "L'URL du projet étudiant doit être une chaîne"
+    }
+  },
+  "RescheduleFollowUpSessionArgs": {
+    "endDate": {
+      "isNotEmpty": "La date de fin est requise et ne doit pas être vide",
+      "isDate": "La date de fin doit être une date valide"
+    },
+    "startDate": {
+      "isNotEmpty": "La date de début est requise et ne doit pas être vide",
+      "isDate": "La date de début doit être une date valide"
+    }
+  },
+  "ScheduleFollowUpSessionArgs": {
+    "endDate": {
+      "isNotEmpty": "La date de fin est requise et ne doit pas être vide",
+      "isDateString": "La date de fin doit être une chaîne de date valide"
+    },
+    "material": {
+      "deadline": {
+        "isNotEmpty": "La date limite est requise et ne doit pas être vide",
+        "isDateString": "La date limite doit être une chaîne de date valide"
+      },
+      "materialId": {
+        "isNotEmpty": "L'ID du matériel est requis et ne doit pas être vide",
+        "isMongoId": "L'ID du matériel doit être un ID Mongo valide",
+        "isString": "L'ID du matériel doit être une chaîne"
+      }
+    },
+    "startDate": {
+      "isNotEmpty": "La date de début est requise et ne doit pas être vide",
+      "isDateString": "La date de début doit être une chaîne de date valide"
+    },
+    "title": {
+      "isNotEmpty": "Le titre de la session de suivi est requis et ne doit pas être vide",
+      "isString": "Le titre doit être une chaîne"
+    }
+  },
+  "ToggleFollowUpSessionStatusArgs": {
+    "status": {
+      "isIn": "Le statut de la session de suivi doit être soit terminé, soit annulé",
+      "isNotEmpty": "Le statut de la session de suivi est requis et ne doit pas être vide",
+      "isString": "Le statut doit être une chaîne"
+    }
+  },
+  "CreatePathArgs": {
+    "category": {
+      "isIn": "La catégorie doit être l'une des suivantes : design, coding, digital_marketing, ou machine_learning",
+      "isNotEmpty": "La catégorie est requise et ne doit pas être vide",
+      "isString": "La catégorie doit être une chaîne"
+    },
+    "coverURL": {
+      "isNotEmpty": "L'URL de couverture est requise et ne doit pas être vide",
+      "isUrl": "L'URL de couverture doit être une URL valide",
+      "isString": "L'URL de couverture doit être une chaîne"
+    },
+    "defaultLanguage": {
+      "isNotEmpty": "La langue par défaut est requise et ne doit pas être vide",
+      "isString": "La langue par défaut doit être une chaîne"
+    },
+    "description": {
+      "isNotEmpty": "La description est requise et ne doit pas être vide",
+      "isString": "La description doit être une chaîne"
+    },
+    "label": {
+      "isNotEmpty": "L'étiquette est requise et ne doit pas être vide",
+      "isString": "L'étiquette doit être une chaîne"
+    },
+    "metaTags": {
+      "isNotEmpty": "Les balises méta sont requises et ne doivent pas être vides",
+      "isString": "Chaque balise méta doit être une chaîne"
+    },
+    "slug": {
+      "isNotEmpty": "Le slug est requis et ne doit pas être vide",
+      "isString": "Le slug doit être une chaîne"
+    }
+  },
+  "CreatePathItemArgs": {
+    "entityId": {
+      "isNotEmpty": "L'ID de l'entité est requis et ne doit pas être vide",
+      "isMongoId": "L'ID de l'entité doit être un ID Mongo valide",
+      "isString": "L'ID de l'entité doit être une chaîne"
+    }
+  },
+  "InsertPathItemParams": {
+    "nextItemId": {
+      "isNotEmpty": "L'ID de l'élément suivant est requis et ne doit pas être vide",
+      "isMongoId": "L'ID de l'élément suivant doit être un ID Mongo valide",
+      "isString": "L'ID de l'élément suivant doit être une chaîne"
+    },
+    "pathItemId": {
+      "isNotEmpty": "L'ID de l'élément du parcours est requis et ne doit pas être vide",
+      "isMongoId": "L'ID de l'élément du parcours doit être un ID Mongo valide",
+      "isString": "L'ID de l'élément du parcours doit être une chaîne"
+    }
+  },
+  "UpdateProfileArgs": {
+    "fullName": {
+      "isNotEmpty": "Le nom complet est requis et ne doit pas être vide",
+      "isString": "Le nom complet doit être une chaîne"
+    },
+    "avatarURL": {
+      "isUrl": "L'URL de l'avatar de l'utilisateur doit être une URL valide",
+      "isString": "L'URL de l'avatar de l'utilisateur doit être une chaîne"
+    }
+  },
+  "UpdateEmailArgs": {
+    "newEmail": {
+      "isEmail": "Le nouvel email doit être une adresse email valide",
+      "isNotEmpty": "Le nouvel email est requis et ne doit pas être vide",
+      "isString": "Le nouvel email doit être une chaîne"
+    },
+    "userPassword": {
+      "isNotEmpty": "Le mot de passe de l'utilisateur est requis et ne doit pas être vide",
+      "isString": "Le mot de passe de l'utilisateur doit être une chaîne"
+    }
+  },
+  "UpdateLanguageArgs": {
+    "preferredLanguage": {
+      "isIn": "La langue doit être l'anglais ou le français",
+      "isNotEmpty": "La langue est requise et ne doit pas être vide",
+      "isString": "La langue préférée doit être une chaîne"
+    }
+  },
+  "UpdatePasswordArgs": {
+    "newPassword": {
+      "isNotEmpty": "Le nouveau mot de passe est requis et ne doit pas être vide",
+      "isStrongPassword": "Le mot de passe doit comporter au moins 8 caractères et inclure au moins une lettre majuscule, une lettre minuscule, un chiffre et un caractère spécial",
+      "isString": "Le nouveau mot de passe doit être une chaîne"
+    },
+    "userPassword": {
+      "isNotEmpty": "Le mot de passe de l'utilisateur est requis et ne doit pas être vide",
+      "isString": "Le mot de passe de l'utilisateur doit être une chaîne"
+    }
+  },
+  "RequestResetPasswordArgs": {
+    "userEmail": {
+      "isEmail": "L'email de l'utilisateur doit être une adresse email valide",
+      "isNotEmpty": "L'email de l'utilisateur est requis et ne doit pas être vide"
+    }
+  },
+  "ResetPasswordArgs": {
+    "code": {
+      "isInt": "Le code doit être un entier",
+      "isNotEmpty": "Le code est requis et ne doit pas être vide"
+    },
+    "email": {
+      "isEmail": "L'email doit être une adresse email valide",
+      "isNotEmpty": "L'email est requis et ne doit pas être vide",
+      "isString": "L'email doit être une chaîne"
+    },
+    "newPassword": {
+      "isNotEmpty": "Le nouveau mot de passe est requis et ne doit pas être vide",
+      "isStrongPassword": "Le mot de passe doit comporter au moins 8 caractères et inclure au moins une lettre majuscule, une lettre minuscule, un chiffre et un caractère spécial",
+      "isString": "Le nouveau mot de passe doit être une chaîne"
+    }
+  },
+  "CreatedRoomArgs": {
+    "isPublic": {
+      "isBoolean": "L'indicateur de public doit être une valeur booléenne",
+      "isNotEmpty": "L'indicateur de public est requis et ne doit pas être vide"
+    },
+    "label": {
+      "isNotEmpty": "L'étiquette est requise et ne doit pas être vide",
+      "isString": "L'étiquette doit être une chaîne"
+    },
+    "roomAvatarURL": {
+      "isNotEmpty": "L'URL de l'avatar de la salle est requise et ne doit pas être vide",
+      "isUrl": "L'URL de l'avatar de la salle doit être une URL valide",
+      "isString": "L'URL de l'avatar de la salle doit être une chaîne"
+    },
+    "slug": {
+      "isNotEmpty": "Le slug est requis et ne doit pas être vide",
+      "isString": "Le slug doit être une chaîne"
+    },
+    "userId": {
+      "isNotEmpty": "L'ID utilisateur est requis et ne doit pas être vide",
+      "isMongoId": "L'ID utilisateur doit être un ID Mongo valide",
+      "isString": "L'ID utilisateur doit être une chaîne"
+    }
+  },
+  "UpdateRoomArgs": {
+    "isPublic": {
+      "isBoolean": "L'indicateur de public doit être une valeur booléenne"
+    },
+    "label": {
+      "isString": "L'étiquette doit être une chaîne"
+    },
+    "roomAvatarURL": {
+      "isUrl": "L'URL de l'avatar de la salle doit être une URL valide",
+      "isString": "L'URL de l'avatar de la salle doit être une chaîne"
+    },
+    "userId": {
+      "isNotEmpty": "L'ID utilisateur est requis et ne doit pas être vide",
+      "isMongoId": "L'ID utilisateur doit être un ID Mongo valide",
+      "isString": "L'ID utilisateur doit être une chaîne"
+    }
+  },
+  "CreateSkillArgs": {
+    "contentFileURL": {
+      "isNotEmpty": "L'URL du fichier de contenu est requise et ne doit pas être vide",
+      "isUrl": "L'URL du fichier de contenu doit être une URL valide",
+      "isString": "L'URL du fichier de contenu doit être une chaîne"
+    },
+    "defaultLanguage": {
+      "isNotEmpty": "La langue par défaut est requise et ne doit pas être vide",
+      "isString": "La langue par défaut doit être une chaîne"
+    },
+    "difficulty": {
+      "isInt": "La difficulté doit être un entier",
+      "max": "La difficulté ne doit pas être supérieure à 3",
+      "min": "La difficulté doit être au moins de 1"
+    },
+    "label": {
+      "isNotEmpty": "L'étiquette est requise et ne doit pas être vide",
+      "isString": "L'étiquette doit être une chaîne"
+    },
+    "metaTags": {
+      "isNotEmpty": "Les balises méta sont requises et ne doivent pas être vides",
+      "isString": "Chaque balise méta doit être une chaîne"
+    },
+    "position": {
+      "isNotEmpty": "La position est requise et ne doit pas être vide"
+    },
+    "score": {
+      "isInt": "Le score doit être un entier"
+    },
+    "slug": {
+      "isNotEmpty": "Le slug est requis et ne doit pas être vide",
+      "isString": "Le slug doit être une chaîne"
+    }
+  },
+  "RegisterArgs": {
+    "email": {
+      "isEmail": "L'email doit être une adresse email valide",
+      "isNotEmpty": "L'email est requis et ne doit pas être vide",
+      "isString": "L'email doit être une chaîne"
+    },
+    "fullName": {
+      "isNotEmpty": "Le nom complet est requis et ne doit pas être vide",
+      "isString": "Le nom complet doit être une chaîne"
+    },
+    "password": {
+      "isNotEmpty": "Le mot de passe est requis et ne doit pas être vide",
+      "isStrongPassword": "Le mot de passe doit comporter au moins 8 caractères et inclure au moins une lettre majuscule, une lettre minuscule, un chiffre et un caractère spécial",
+      "isString": "Le mot de passe doit être une chaîne"
+    }
+  },
+  "CreateSuperSkillArgs": {
+    "contentFileURL": {
+      "isNotEmpty": "L'URL du fichier de contenu est requise et ne doit pas être vide",
+      "isUrl": "L'URL du fichier de contenu doit être une URL valide",
+      "isString": "L'URL du fichier de contenu doit être une chaîne"
+    },
+    "defaultLanguage": {
+      "isNotEmpty": "La langue par défaut est requise et ne doit pas être vide",
+      "isString": "La langue par défaut doit être une chaîne"
+    },
+    "description": {
+      "isNotEmpty": "La description est requise et ne doit pas être vide",
+      "isString": "La description doit être une chaîne"
+    },
+    "difficulty": {
+      "isInt": "La difficulté doit être un entier",
+      "max": "La difficulté ne doit pas être supérieure à 3",
+      "min": "La difficulté doit être au moins de 1"
+    },
+    "label": {
+      "isNotEmpty": "L'étiquette est requise et ne doit pas être vide",
+      "isString": "L'étiquette doit être une chaîne"
+    },
+    "metaTags": {
+      "isNotEmpty": "Les balises méta sont requises et ne doivent pas être vides",
+      "isString": "Chaque balise méta doit être une chaîne"
+    },
+    "position": {
+      "isNotEmpty": "La position est requise et ne doit pas être vide"
+    },
+    "score": {
+      "isInt": "Le score doit être un entier"
+    },
+    "slug": {
+      "isNotEmpty": "Le slug est requis et ne doit pas être vide",
+      "isString": "Le slug doit être une chaîne"
+    }
+  },
+  "GenerateVoucherArgs": {
+    "paths": {
+      "isArray": "Les parcours doivent être un tableau",
+      "isMongoId": "Chaque parcours doit être un ID Mongo valide",
+      "isNotEmpty": "Les parcours demandés sont requis et ne doivent pas être vides",
+      "isString": "Chaque parcours doit être une chaîne"
+    },
+    "studentId": {
+      "isNotEmpty": "L'ID étudiant est requis et ne doit pas être vide",
+      "isMongoId": "L'ID étudiant doit être un ID Mongo valide",
+      "isString": "L'ID étudiant doit être une chaîne"
+    }
+  },
+  "SubmitVoucherArgs": {
+    "code": {
+      "isNotEmpty": "Le code est requis et ne doit pas être vide",
+      "isString": "Le code doit être une chaîne"
+    }
+  },
+  "HandleVoucherRequestArgs": {
+    "reason": {
+      "isString": "Le champ de raison doit être une chaîne. Veuillez fournir une chaîne valide."
+    },
+    "status": {
+      "isIn": "Le champ de statut doit être soit 'accepté' soit 'refusé'.",
+      "isNotEmpty": "Le statut de la demande de bon est obligatoire. Veuillez fournir un statut valide.",
+      "isString": "Le statut doit être une chaîne"
+    }
+  },
+  "RequestVoucherArgs": {
+    "paths": {
+      "isArray": "Le champ des parcours doit être un tableau. Veuillez fournir un tableau valide.",
+      "isMongoId": "Chaque parcours doit être un ID Mongo valide.",
+      "isNotEmpty": "Le champ des parcours demandés est obligatoire. Veuillez fournir au moins un parcours valide.",
+      "isString": "Chaque parcours doit être une chaîne"
+    }
+  }
+}
